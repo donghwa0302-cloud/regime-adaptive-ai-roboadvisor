@@ -1,0 +1,107 @@
+{
+  "cell84c_checkpoint_v3": {
+    "status": "CONDITIONAL_ACCEPTANCE_CANDIDATE",
+    "strict_reproduction": "FAIL",
+    "checks": {
+      "PASS": 60,
+      "FAIL": 6,
+      "BLOCKED": 0,
+      "WARNING": 3
+    }
+  },
+  "cell85d_checkpoint_v2": {
+    "status": "CONDITIONAL_ACCEPTANCE",
+    "checks": {
+      "PASS": 146,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "WARNING": 3
+    }
+  },
+  "cell86_checkpoint_v2": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "checks": {
+      "PASS": 137,
+      "WARNING": 1
+    },
+    "unit_tests": {
+      "PASS": 20
+    },
+    "total_checks": 138
+  },
+  "cell87_checkpoint": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "checks": {
+      "PASS": 206,
+      "WARNING": 1
+    },
+    "unit_tests": {
+      "PASS": 24
+    },
+    "total_checks": 207
+  },
+  "cell88_checkpoint": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "checks": {
+      "PASS": 350,
+      "BLOCKED": 1,
+      "WARNING": 1
+    },
+    "unit_tests": {
+      "PASS": 30
+    },
+    "total_checks": 352
+  },
+  "cell88a_checkpoint_v2": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "checks": {
+      "PASS": 798,
+      "WARNING": 4
+    },
+    "unit_tests": {
+      "PASS": 30
+    },
+    "total_checks": 802
+  },
+  "cell90_checkpoint_v3": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "checks": {
+      "PASS": 375,
+      "WARNING": 5
+    },
+    "unit_tests": {
+      "PASS": 40
+    },
+    "total_checks": 380
+  },
+  "cell91_checkpoint_v3": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "tests": {
+      "PASS": 55,
+      "BLOCKED": 1
+    }
+  },
+  "cell92_checkpoint": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "checks": {
+      "PASS": 41,
+      "MANUAL_CHECK_REQUIRED": 1
+    },
+    "total_checks": 42
+  },
+  "cell80a": {
+    "overall": "FAIL",
+    "checks_passed": 25,
+    "checks_total": 27
+  },
+  "cell80d": {
+    "overall": "FAIL",
+    "checks_passed": 171,
+    "checks_total": 237
+  },
+  "cell80e": {
+    "overall": "FAIL",
+    "checks_passed": 495,
+    "checks_total": 497
+  }
+}

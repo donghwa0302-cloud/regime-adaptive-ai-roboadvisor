@@ -1,0 +1,119 @@
+setting,legacy_value,frozen_value,status,note
+PROJECT_ROOT,"""Path(__file__).resolve().parent""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+DATA_DIR,"""PROJECT_ROOT / 'data'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+RAW_DIR,"""DATA_DIR / 'raw'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+PROCESSED_DIR,"""DATA_DIR / 'processed'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+FEATURE_DIR,"""DATA_DIR / 'features'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+REGIME_DIR,"""DATA_DIR / 'regimes'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+SRC_DIR,"""PROJECT_ROOT / 'src'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+NOTEBOOK_DIR,"""PROJECT_ROOT / 'notebooks'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+MODEL_DIR,"""PROJECT_ROOT / 'models'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+RESULT_DIR,"""PROJECT_ROOT / 'results'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+LOG_DIR,"""PROJECT_ROOT / 'logs'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+TEST_DIR,"""PROJECT_ROOT / 'tests'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+MACRO_DIR,"""RAW_DIR / 'macro'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+UNIVERSE_DIR,"""RAW_DIR / 'universe'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+PRICE_DIR,"""RAW_DIR / 'stock_price'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+INDEX_DIR,"""RAW_DIR / 'market_index'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+MARKET_CAP_DIR,"""RAW_DIR / 'market_cap'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+FINANCIAL_DIR,"""RAW_DIR / 'financial'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+TRADING_DIR,"""RAW_DIR / 'trading'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+DIVIDEND_DIR,"""RAW_DIR / 'dividend'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+SECTOR_DIR,"""RAW_DIR / 'sector'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+HMM_MODEL_DIR,"""MODEL_DIR / 'hmm'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+TRANSFORMER_MODEL_DIR,"""MODEL_DIR / 'transformer'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+SCALER_DIR,"""MODEL_DIR / 'scalers'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+PREDICTION_DIR,"""RESULT_DIR / 'predictions'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+WEIGHT_DIR,"""RESULT_DIR / 'portfolio_weights'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+BACKTEST_DIR,"""RESULT_DIR / 'backtest'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+FIGURE_DIR,"""RESULT_DIR / 'figures'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+METRIC_DIR,"""RESULT_DIR / 'metrics'""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+MACRO_START,"""2005-01-01""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+PRICE_START,"""2016-07-01""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+FINANCIAL_START,"""2015-01-01""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+DATA_END,"""2026-12-31""",,DISTINCT_SCOPE,Collection horizon is distinct from the frozen OOS end.
+HMM_INITIAL_TRAIN_START,"""2005-01-01""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+HMM_INITIAL_TRAIN_END,"""2017-12-31""","""2017-12-31""",MATCH,See final_research_config.json and frozen model code.
+TRAIN_START,"""2018-01-01""","""2018-01-01""",MATCH,See final_research_config.json and frozen model code.
+TRAIN_END,"""2024-12-31""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+OOS_START,"""2025-01-01""","""2025-01-01""",MATCH,See final_research_config.json and frozen model code.
+OOS_END,"""2026-12-31""","""2026-11-30""",DIFFERENT,See final_research_config.json and frozen model code.
+MACRO_FREQUENCY,"""monthly""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+UNIVERSE,"[""KOSPI200"", ""KOSDAQ150""]",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+KOSPI200_SIZE,200,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+KOSDAQ150_SIZE,150,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+UNIVERSE_SIZE,350,,DISTINCT_SCOPE,Nominal index counts. The dated eligible universe can vary.
+POINT_IN_TIME_UNIVERSE,true,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+N_STOCKS,20,20,MATCH,See final_research_config.json and frozen model code.
+HMM_N_STATES,3,3,MATCH,See final_research_config.json and frozen model code.
+HMM_COVARIANCE_TYPE,"""diag""","""diag""",MATCH,See final_research_config.json and frozen model code.
+HMM_MAX_ITER,500,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+HMM_TOL,0.0001,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+HMM_N_INIT,10,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+REGIME_NAMES,"[""Expansion"", ""Neutral"", ""Contraction""]","[""Expansion"", ""Neutral"", ""Contraction""]",MATCH,See final_research_config.json and frozen model code.
+REGIME_NAMES_KR,"[""경기 확장"", ""중립 및 전환"", ""경기 둔화""]",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+HMM_INFERENCE_METHOD,"""forward_filtering""","""forward_filtering""",MATCH,See final_research_config.json and frozen model code.
+HMM_RETRAIN_FREQUENCY,"""quarterly""","""quarterly""",MATCH,See final_research_config.json and frozen model code.
+HMM_MIN_TRAIN_MONTHS,120,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+MACRO_SCALER,"""standard""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+N_FACTORS,26,26,MATCH,See final_research_config.json and frozen model code.
+N_FACTOR_GROUPS,8,8,MATCH,See final_research_config.json and frozen model code.
+FACTOR_GROUPS,"[""Value"", ""Earnings_Season"", ""Growth"", ""Trading"", ""Price_Momentum"", ""Price_Reversion"", ""Quality"", ""Risk_Size""]","[""Value"", ""Earnings_Season"", ""Growth"", ""Trading"", ""Price_Momentum"", ""Price_Reversion"", ""Quality"", ""Risk_Size""]",MATCH,See final_research_config.json and frozen model code.
+WINSOR_LOWER,0.01,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+WINSOR_UPPER,0.99,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+FACTOR_SCALING,"""cross_sectional_zscore""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+WITHIN_GROUP_WEIGHTING,"""equal_weight""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+USE_CONSENSUS,false,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+REGIME_WEIGHTS,"{""Expansion"": [0.1, 0.2, 0.2, 0.1, 0.25, 0.0, 0.1, 0.05], ""Neutral"": [0.2, 0.15, 0.1, 0.1, 0.15, 0.05, 0.15, 0.1], ""Contraction"": [0.2, 0.1, 0.05, 0.05, 0.05, 0.05, 0.3, 0.2]}","{""Expansion"": [0.1, 0.2, 0.2, 0.1, 0.25, 0.0, 0.1, 0.05], ""Neutral"": [0.2, 0.15, 0.1, 0.1, 0.15, 0.05, 0.15, 0.1], ""Contraction"": [0.2, 0.1, 0.05, 0.05, 0.05, 0.05, 0.3, 0.2]}",MATCH,See final_research_config.json and frozen model code.
+REGIME_SWITCHING_METHOD,"""soft""","""soft""",MATCH,See final_research_config.json and frozen model code.
+LOOKBACK,60,60,MATCH,See final_research_config.json and frozen model code.
+HORIZON,20,20,MATCH,See final_research_config.json and frozen model code.
+TRAIN_STRIDE,5,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+INPUT_DIM,45,52,DIFFERENT,See final_research_config.json and frozen model code.
+D_MODEL,64,64,MATCH,See final_research_config.json and frozen model code.
+N_HEADS,4,4,MATCH,See final_research_config.json and frozen model code.
+N_LAYERS,2,2,MATCH,See final_research_config.json and frozen model code.
+D_FF,128,128,MATCH,See final_research_config.json and frozen model code.
+DROPOUT,0.2,0.1,DIFFERENT,See final_research_config.json and frozen model code.
+POSITIONAL_ENCODING,"""learnable""","""sinusoidal""",DIFFERENT,See final_research_config.json and frozen model code.
+POOLING_METHOD,"""last_token""","""last_token""",MATCH,See final_research_config.json and frozen model code.
+ACTIVATION,"""gelu""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+NORM_FIRST,true,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+BATCH_SIZE,256,,DISTINCT_SCOPE,Final training uses same-date cross-sections. The frozen OOS inference batch size is 512.
+LEARNING_RATE,0.0003,0.0003,MATCH,See final_research_config.json and frozen model code.
+WEIGHT_DECAY,0.0001,0.01,DIFFERENT,See final_research_config.json and frozen model code.
+MAX_EPOCHS,50,,DISTINCT_SCOPE,Selected T01 epoch and fixed OOS epochs are both 2. These do not establish a development training limit.
+EARLY_STOPPING_PATIENCE,5,,DISTINCT_SCOPE,Frozen OOS training disables early stopping.
+OPTIMIZER,"""AdamW""","""AdamW""",MATCH,See final_research_config.json and frozen model code.
+LOSS_FUNCTION,"""Huber""","""Huber""",MATCH,See final_research_config.json and frozen model code.
+HUBER_DELTA,0.05,0.05,MATCH,See final_research_config.json and frozen model code.
+USE_LAZY_LOADING,true,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+USE_MIXED_PRECISION,true,false,DIFFERENT,See final_research_config.json and frozen model code.
+FEATURE_DTYPE,"""float32""","""float32""",MATCH,See final_research_config.json and frozen model code.
+CV_METHOD,"""expanding_window""",,DISTINCT_SCOPE,Legacy CV field. Frozen OOS separately records its expanding training window.
+CV_FOLDS,"[[""2018-01-01"", ""2020-12-31"", ""2021-01-01"", ""2021-12-31""], [""2018-01-01"", ""2021-12-31"", ""2022-01-01"", ""2022-12-31""], [""2018-01-01"", ""2022-12-31"", ""2023-01-01"", ""2023-12-31""], [""2018-01-01"", ""2023-12-31"", ""2024-01-01"", ""2024-12-31""]]",,DISTINCT_SCOPE,Legacy CV schedule. Frozen OOS is quarterly and this field is not its training calendar.
+PURGE_DAYS,21,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+RETRAIN_FREQUENCY,"""quarterly""","""quarterly""",MATCH,See final_research_config.json and frozen model code.
+PORTFOLIO_METHOD,"""mean_variance""",,DISTINCT_SCOPE,"Final comparison evaluates EW, MVO and constrained HRP."
+COVARIANCE_METHOD,"""ledoit_wolf""","""ledoit_wolf""",MATCH,See final_research_config.json and frozen model code.
+COV_LOOKBACK,252,252,MATCH,See final_research_config.json and frozen model code.
+RISK_AVERSION,5.0,3.0,DIFFERENT,See final_research_config.json and frozen model code.
+LONG_ONLY,true,true,MATCH,See final_research_config.json and frozen model code.
+FULLY_INVESTED,true,,DISTINCT_SCOPE,Allocation constraints and realized cash balances are separate.
+MIN_STOCK_WEIGHT,0.0,,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+MAX_STOCK_WEIGHT,0.1,0.1,MATCH,See final_research_config.json and frozen model code.
+MAX_SECTOR_WEIGHT,0.3,0.3,MATCH,See final_research_config.json and frozen model code.
+REBALANCE_FREQUENCY,"""monthly""","""monthly""",MATCH,See final_research_config.json and frozen model code.
+SIGNAL_TIMING,"""month_end_close""","""month_end_close""",MATCH,See final_research_config.json and frozen model code.
+EXECUTION_TIMING,"""next_trading_day_open""","""next_trading_day_open""",MATCH,See final_research_config.json and frozen model code.
+TRADING_DAYS,252,252,MATCH,See final_research_config.json and frozen model code.
+INITIAL_CAPITAL,100000000,100000000,MATCH,See final_research_config.json and frozen model code.
+BUY_COMMISSION,0.00015,0.00015,MATCH,See final_research_config.json and frozen model code.
+SELL_COMMISSION,0.00015,0.00015,MATCH,See final_research_config.json and frozen model code.
+SLIPPAGE,0.0005,0.001,DIFFERENT,See final_research_config.json and frozen model code.
+USE_TRANSACTION_TAX,true,true,MATCH,See final_research_config.json and frozen model code.
+BENCHMARKS,"[""KOSPI200"", ""KOSDAQ150"", ""UNIVERSE_EQUAL_WEIGHT""]",,DISTINCT_SCOPE,Final comparison includes approximate Mixed TR and separate EW benchmarks.
+DATA_FORMAT,"""parquet""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+PARQUET_COMPRESSION,"""zstd""",,UNCONFIRMED,No direct equivalent established in the final artifacts reviewed.
+CACHE_DIR,"""Path('/content/cache')""",,LEGACY_PATH,"Historical path expression, outside final research parameters."
+RANDOM_SEED,42,42,MATCH,See final_research_config.json and frozen model code.

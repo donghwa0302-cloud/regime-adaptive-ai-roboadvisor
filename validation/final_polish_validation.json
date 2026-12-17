@@ -1,0 +1,89 @@
+{
+  "legacy": {
+    "status": "PASS",
+    "fields": 118,
+    "counts": {
+      "DIFFERENT": 8,
+      "DISTINCT_SCOPE": 10,
+      "LEGACY_PATH": 30,
+      "MATCH": 41,
+      "UNCONFIRMED": 29
+    },
+    "consumer": "src/macro_data.py"
+  },
+  "frozen_aggregates_and_figures": "PASS",
+  "benchmark_comparison_relative_tolerance": 1e-14,
+  "readme_links_and_displayed_returns": "PASS",
+  "protected_sources": {
+    "status": "PASS",
+    "unchanged_files": 2289,
+    "transfer_manifest_entries": 804,
+    "preexisting_transfer_manifest_differences": []
+  },
+  "browser": {
+    "private_dashboard_screenshots": "NOT_TESTED",
+    "private_reason": "Private data clearance for individual screens was not established.",
+    "http": "PASS",
+    "browser_attempts": {
+      "msedge.exe": "ConnectionClosedError",
+      "chrome.exe": "ConnectionClosedError"
+    },
+    "public_demo_screenshot": "NOT_TESTED"
+  },
+  "private_dashboard_screenshots": {
+    "Market Dashboard": "NOT_TESTED",
+    "Market Regime": "NOT_TESTED",
+    "Factor Analysis": "NOT_TESTED",
+    "AI Stock Selection": "NOT_TESTED",
+    "Portfolio Optimization": "NOT_TESTED",
+    "Backtest Performance": "NOT_TESTED",
+    "Historical Portfolio": "NOT_TESTED"
+  },
+  "public_demo_apptest": {
+    "status": "PASS",
+    "views": [
+      "synthetic regimes",
+      "frozen Net",
+      "frozen Gross"
+    ],
+    "dependency_source": "existing site-packages from temporary virtual environment"
+  },
+  "fresh_requirements_install": {
+    "status": "FAIL",
+    "reason": "The package index returned no candidates for numpy==2.4.6."
+  },
+  "transformer": {
+    "status": "PASS",
+    "torch": "2.15.0+cpu",
+    "input_shape": [
+      2,
+      60,
+      52
+    ],
+    "output_shape": [
+      2,
+      1
+    ],
+    "trainable_parameters": 72577,
+    "dtype": "torch.float32",
+    "device": "cpu",
+    "nan": 0,
+    "inf": 0,
+    "weights_loaded": false
+  },
+  "targeted_sensitive_content_scan": {
+    "status": "PASS",
+    "python_files_parsed": 73,
+    "notebooks_without_outputs": 2,
+    "rights_review": "See historical PUBLIC_RELEASE_AUDIT.md."
+  },
+  "zip": {
+    "format": "ZIP_DEFLATED level 6, ZIP64 disabled",
+    "checks": [
+      "Python CRC",
+      "Windows System32 tar.exe extraction",
+      "Every extracted file compared by SHA-256"
+    ],
+    "manifest_note": "Manifest lists every other file in the release."
+  }
+}

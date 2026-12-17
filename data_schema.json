@@ -1,0 +1,5823 @@
+{
+  "schema_version": "1.0",
+  "ticker_format": "six_digit_string",
+  "date_format": "YYYY-MM-DD",
+  "return_unit": "decimal",
+  "weight_unit": "decimal",
+  "currency": "KRW",
+  "factor_columns": [
+    "factor_ep",
+    "factor_bp",
+    "factor_cp",
+    "factor_ev_ebitda",
+    "factor_earnings_growth",
+    "factor_operating_income_growth",
+    "factor_margin_change",
+    "factor_sales_growth",
+    "factor_asset_growth",
+    "factor_ocf_growth",
+    "factor_roe",
+    "factor_roa",
+    "factor_operating_margin",
+    "factor_debt_ratio",
+    "factor_accrual",
+    "factor_foreign_flow",
+    "factor_institution_flow",
+    "factor_turnover",
+    "factor_mom20",
+    "factor_mom60",
+    "factor_mom12_1",
+    "factor_rev5",
+    "factor_volatility",
+    "factor_beta",
+    "factor_size",
+    "factor_dividend_yield"
+  ],
+  "mask_columns": [
+    "mask_factor_ep",
+    "mask_factor_bp",
+    "mask_factor_cp",
+    "mask_factor_ev_ebitda",
+    "mask_factor_earnings_growth",
+    "mask_factor_operating_income_growth",
+    "mask_factor_margin_change",
+    "mask_factor_sales_growth",
+    "mask_factor_asset_growth",
+    "mask_factor_ocf_growth",
+    "mask_factor_roe",
+    "mask_factor_roa",
+    "mask_factor_operating_margin",
+    "mask_factor_debt_ratio",
+    "mask_factor_accrual",
+    "mask_factor_foreign_flow",
+    "mask_factor_institution_flow",
+    "mask_factor_turnover",
+    "mask_factor_mom20",
+    "mask_factor_mom60",
+    "mask_factor_mom12_1",
+    "mask_factor_rev5",
+    "mask_factor_volatility",
+    "mask_factor_beta",
+    "mask_factor_size",
+    "mask_factor_dividend_yield"
+  ],
+  "model_input_columns": [
+    "factor_ep",
+    "factor_bp",
+    "factor_cp",
+    "factor_ev_ebitda",
+    "factor_earnings_growth",
+    "factor_operating_income_growth",
+    "factor_margin_change",
+    "factor_sales_growth",
+    "factor_asset_growth",
+    "factor_ocf_growth",
+    "factor_roe",
+    "factor_roa",
+    "factor_operating_margin",
+    "factor_debt_ratio",
+    "factor_accrual",
+    "factor_foreign_flow",
+    "factor_institution_flow",
+    "factor_turnover",
+    "factor_mom20",
+    "factor_mom60",
+    "factor_mom12_1",
+    "factor_rev5",
+    "factor_volatility",
+    "factor_beta",
+    "factor_size",
+    "factor_dividend_yield",
+    "mask_factor_ep",
+    "mask_factor_bp",
+    "mask_factor_cp",
+    "mask_factor_ev_ebitda",
+    "mask_factor_earnings_growth",
+    "mask_factor_operating_income_growth",
+    "mask_factor_margin_change",
+    "mask_factor_sales_growth",
+    "mask_factor_asset_growth",
+    "mask_factor_ocf_growth",
+    "mask_factor_roe",
+    "mask_factor_roa",
+    "mask_factor_operating_margin",
+    "mask_factor_debt_ratio",
+    "mask_factor_accrual",
+    "mask_factor_foreign_flow",
+    "mask_factor_institution_flow",
+    "mask_factor_turnover",
+    "mask_factor_mom20",
+    "mask_factor_mom60",
+    "mask_factor_mom12_1",
+    "mask_factor_rev5",
+    "mask_factor_volatility",
+    "mask_factor_beta",
+    "mask_factor_size",
+    "mask_factor_dividend_yield"
+  ],
+  "files": {
+    "data/processed/regime_universe_daily.parquet": {
+      "format": "parquet",
+      "rows": 758032,
+      "columns": 31,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "trading_day_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sample",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_month_end",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "universe_snapshot_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "has_universe",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "index_name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_member",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "regime_month",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "p_expansion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_neutral",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_contraction",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_value",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_earnings_season",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_trading",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_momentum",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_reversion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_quality",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_risk_size",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "dominant_regime",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "regime_confidence",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "has_hmm",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "has_complete_information_lookback",
+          "dtype": "bool",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/pit/financial_account_events.parquet": {
+      "format": "parquet",
+      "rows": 1088609,
+      "columns": 16,
+      "fields": [
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "period_type",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "statement_type",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_year",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_quarter",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "derived_q4",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "is_financial",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "event_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "event_filing_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "event_version",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_source",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_receipt_no",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_priority",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "value",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "account",
+          "dtype": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/pit/financial_ttm_events.parquet": {
+      "format": "parquet",
+      "rows": 26050,
+      "columns": 57,
+      "fields": [
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "statement_type",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_year",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_quarter",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_revenue",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_gross_profit",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_operating_income",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_net_income",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_parent_net_income",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_interest_expense",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_operating_cash_flow",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_capex",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_depreciation",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_amortization",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_da_total",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease_lag4q",
+          "dtype": "double",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/pit/daily_financial_panel.parquet": {
+      "format": "parquet",
+      "rows": 1436962,
+      "columns": 83,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market_cap",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "shares_outstanding",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "statement_type",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_year",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_quarter",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_revenue",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_gross_profit",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_operating_income",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_net_income",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_parent_net_income",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_interest_expense",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_operating_cash_flow",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_capex",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_depreciation",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_amortization",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "method_da_total",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_final",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "da_source",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ttm_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "positive_ebitda",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "debt_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "debt_source",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "cash_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "net_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda_ready",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "disclosure_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "stale_financial",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "earnings_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equity_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "per",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "pbr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "psr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "earnings_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "book_to_market",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "enterprise_value",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ebitda_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "dtype": "int32",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/factors/factor_panel_raw_26.parquet": {
+      "format": "parquet",
+      "rows": 758032,
+      "columns": 148,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "trading_day_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sample",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_month_end",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "universe_snapshot_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "has_universe",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "index_name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_member",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "regime_month",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "p_expansion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_neutral",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_contraction",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_value",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_earnings_season",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_trading",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_momentum",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_reversion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_quality",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_risk_size",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "dominant_regime",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "regime_confidence",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "has_hmm",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "has_complete_information_lookback",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "market_cap",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "shares_outstanding",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "statement_type",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_year",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_quarter",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_final",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "positive_ebitda",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "debt_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "net_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda_ready",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "disclosure_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "stale_financial",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "earnings_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equity_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "per",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "pbr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "psr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "earnings_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "book_to_market",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "enterprise_value",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ebitda_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "financial_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "sector_effective_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sector_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sector_code",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "is_financial_sector",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "factor_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "average_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "average_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_ep",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_bp",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_cp",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_ev_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_earnings_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_operating_income_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_margin_change",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_sales_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_asset_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_ocf_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_roe",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_roa",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_operating_margin",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_debt_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_accrual",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_current_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_interest_coverage",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_gross_profitability",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_fcf_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_cash_to_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "market_tradable",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_foreign_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_institution_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_turnover",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom20",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom60",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom12_1",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_rev5",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_beta",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_size",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "market_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "dividend_ttm_adjusted",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "dividend_known_count",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "dividend_missing_count",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_dividend_yield",
+          "dtype": "double",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/factors/factor_panel_clean_final_26.parquet": {
+      "format": "parquet",
+      "rows": 758032,
+      "columns": 148,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "trading_day_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sample",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_month_end",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "universe_snapshot_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "has_universe",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "index_name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_member",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "regime_month",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "p_expansion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_neutral",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_contraction",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_value",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_earnings_season",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_trading",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_momentum",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_reversion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_quality",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_risk_size",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "dominant_regime",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "regime_confidence",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "has_hmm",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "has_complete_information_lookback",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "market_cap",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "shares_outstanding",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "statement_type",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_year",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_quarter",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_final",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "positive_ebitda",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "debt_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "net_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda_ready",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "disclosure_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "stale_financial",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "earnings_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equity_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "per",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "pbr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "psr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "earnings_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "book_to_market",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "enterprise_value",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ebitda_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "financial_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "sector_effective_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sector_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sector_code",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "is_financial_sector",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "factor_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "average_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "average_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_ep",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_bp",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_cp",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_ev_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_earnings_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_operating_income_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_margin_change",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_sales_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_asset_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_ocf_growth",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_roe",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_roa",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_operating_margin",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_debt_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_accrual",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_current_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_interest_coverage",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_gross_profitability",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_fcf_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_cash_to_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "market_tradable",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_foreign_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_institution_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_turnover",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom20",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom60",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom12_1",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_rev5",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_beta",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_size",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "market_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "dividend_ttm_adjusted",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "dividend_known_count",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "dividend_missing_count",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_dividend_yield",
+          "dtype": "double",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/factors/factor_panel_regime_weighted_26.parquet": {
+      "format": "parquet",
+      "rows": 758032,
+      "columns": 176,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "trading_day_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sample",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_month_end",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "universe_snapshot_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "has_universe",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "index_name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_member",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "regime_month",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "p_expansion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_neutral",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_contraction",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_value",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_earnings_season",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_trading",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_momentum",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_reversion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_quality",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_risk_size",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "dominant_regime",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "regime_confidence",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "has_hmm",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "has_complete_information_lookback",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "market_cap",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "shares_outstanding",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "statement_type",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_year",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_quarter",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_final",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "positive_ebitda",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "debt_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "net_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda_ready",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "disclosure_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "stale_financial",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "earnings_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equity_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "per",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "pbr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "psr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "earnings_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "book_to_market",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "enterprise_value",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ebitda_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "financial_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "sector_effective_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sector_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sector_code",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "is_financial_sector",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "factor_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "average_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "average_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_ep",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_bp",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_cp",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_ev_ebitda",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_earnings_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_operating_income_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_margin_change",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_sales_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_asset_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_ocf_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_roe",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_roa",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_operating_margin",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_debt_ratio",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_accrual",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "aux_current_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_interest_coverage",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_gross_profitability",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_fcf_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_cash_to_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "market_tradable",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_foreign_flow",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_institution_flow",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_turnover",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom20",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom60",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom12_1",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_rev5",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_volatility",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_beta",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_size",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "market_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "dividend_ttm_adjusted",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "dividend_known_count",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "dividend_missing_count",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_dividend_yield",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_ep",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_bp",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_cp",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_ev_ebitda",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_earnings_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_operating_income_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_margin_change",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_sales_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_asset_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_ocf_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_roe",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_roa",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_operating_margin",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_debt_ratio",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_accrual",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_foreign_flow",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_institution_flow",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_turnover",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_mom20",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_mom60",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_mom12_1",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_rev5",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_volatility",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_beta",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_size",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_dividend_yield",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_count",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_ratio",
+          "dtype": "float",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/factors/factor_panel_labeled_26.parquet": {
+      "format": "parquet",
+      "rows": 758032,
+      "columns": 189,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "trading_day_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sample",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_month_end",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "universe_snapshot_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "universe_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "has_universe",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "index_name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_member",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "regime_month",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_available_from_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "hmm_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "p_expansion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_neutral",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_contraction",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_value",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_earnings_season",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_trading",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_momentum",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_price_reversion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_quality",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "w_risk_size",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "dominant_regime",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "regime_confidence",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "has_hmm",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "has_complete_information_lookback",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "market_cap",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "shares_outstanding",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "statement_type",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_year",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_quarter",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_revenue_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_gross_profit_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_parent_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_interest_expense_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_operating_cash_flow_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_capex_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_depreciation_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_amortization_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_total_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "parent_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_assets_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "current_liabilities_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_debt_incl_lease_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_da_final",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ttm_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "positive_ebitda",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "debt_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_for_ev",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "net_debt",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda_ready",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "disclosure_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "fiscal_age_days",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "stale_financial",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "earnings_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equity_for_valuation",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "per",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "pbr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "psr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "earnings_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "book_to_market",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "enterprise_value",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ev_ebitda",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ebitda_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "financial_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "sector_effective_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sector_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sector_code",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "is_financial_sector",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "factor_net_income",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_net_income_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_equity_lag4q",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "average_equity",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "average_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_ep",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_bp",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_cp",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_ev_ebitda",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_earnings_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_operating_income_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_margin_change",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_sales_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_asset_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_ocf_growth",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_roe",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_roa",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_operating_margin",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_debt_ratio",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_accrual",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "aux_current_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_interest_coverage",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_gross_profitability",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_fcf_yield",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "aux_cash_to_assets",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "market_tradable",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_foreign_flow",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_institution_flow",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_turnover",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom20",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom60",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_mom12_1",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_rev5",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_volatility",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_beta",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "factor_size",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "market_matched",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "dividend_ttm_adjusted",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "dividend_known_count",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "dividend_missing_count",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "factor_dividend_yield",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_ep",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_bp",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_cp",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_ev_ebitda",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_earnings_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_operating_income_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_margin_change",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_sales_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_asset_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_ocf_growth",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_roe",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_roa",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_operating_margin",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_debt_ratio",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_accrual",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_foreign_flow",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_institution_flow",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_turnover",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_mom20",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_mom60",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_mom12_1",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_rev5",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_volatility",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_beta",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_size",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "mask_factor_dividend_yield",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_count",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_ratio",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "label_entry_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "label_exit_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "label_entry_price",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "label_entry_tradable",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "label_exit_price",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "label_exit_tradable",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "label_delisting_event",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "label_status",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "forward_return_20d",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "label_valid",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "label_horizon_days",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "label_available_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "label_sample_candidate",
+          "dtype": "bool",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/sequences/transformer_row_index.parquet": {
+      "format": "parquet",
+      "rows": 758032,
+      "columns": 14,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "row_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "calendar_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "segment_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "segment_length",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "has_contiguous_60d",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "signal_tradable",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "signal_has_observed_factors",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "sequence_input_eligible",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_count",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_ratio",
+          "dtype": "float",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/sequences/transformer_sequence_index.parquet": {
+      "format": "parquet",
+      "rows": 647271,
+      "columns": 29,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "row_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "calendar_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "segment_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "segment_length",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "has_contiguous_60d",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "signal_tradable",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "signal_has_observed_factors",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "sequence_input_eligible",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_count",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_ratio",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "sample_split",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "split_eligible",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "is_purged",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "label_valid",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "forward_return_20d",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "label_entry_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "label_exit_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "label_available_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "split_start_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "split_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sequence_eligible",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "sequence_status",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sample_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/sequences/transformer_inference_index.parquet": {
+      "format": "parquet",
+      "rows": 713792,
+      "columns": 10,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "calendar_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_count",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_ratio",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "inference_id",
+          "dtype": "int32",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/sequences/transformer_latest_inference.parquet": {
+      "format": "parquet",
+      "rows": 351,
+      "columns": 10,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "calendar_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_count",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_ratio",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "inference_id",
+          "dtype": "int32",
+          "nullable": true
+        }
+      ]
+    },
+    "results/stock_ranking/latest_stock_ranking.parquet": {
+      "format": "parquet",
+      "rows": 351,
+      "columns": 36,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "calendar_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_count",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_ratio",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "inference_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "predicted_return_20d",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "index_name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_member",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "sector_code",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market_cap",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "p_expansion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_neutral",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_contraction",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "dominant_regime",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "regime_confidence",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "hmm_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "has_hmm",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "ai_rank",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "ai_average_rank",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ai_percentile",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "alpha_score",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "prediction_zscore",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "selected_top20",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "model_trial",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "model_version",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ranking_purpose",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "expected_return_calibrated",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "portfolio_optimized",
+          "dtype": "bool",
+          "nullable": true
+        }
+      ]
+    },
+    "results/stock_ranking/latest_top20_stocks.parquet": {
+      "format": "parquet",
+      "rows": 20,
+      "columns": 37,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "calendar_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_row",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_count",
+          "dtype": "uint8",
+          "nullable": true
+        },
+        {
+          "name": "observed_factor_ratio",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "sequence_start_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "sequence_end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "inference_id",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "predicted_return_20d",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "index_name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_member",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "sector_code",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market_cap",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "p_expansion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_neutral",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_contraction",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "dominant_regime",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "regime_confidence",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "hmm_effective_trading_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "has_hmm",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "ai_rank",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "ai_average_rank",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "ai_percentile",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "alpha_score",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "prediction_zscore",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "selected_top20",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "model_trial",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "model_version",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "ranking_purpose",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "expected_return_calibrated",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "portfolio_optimized",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "equal_weight_reference",
+          "dtype": "double",
+          "nullable": true
+        }
+      ]
+    },
+    "results/portfolio_optimization/portfolio_weights.parquet": {
+      "format": "parquet",
+      "rows": 20,
+      "columns": 34,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "ai_rank",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "ticker",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "market",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "sector",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "alpha_score",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "predicted_return_20d",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "sample_daily_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "lw_daily_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "sample_20d_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "lw_20d_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "sample_annual_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "lw_annual_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "volatility_change",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "historical_mean_daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "historical_mean_return_is_forecast",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "valid_return_count",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "missing_return_count",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "valid_return_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equal_weight_reference",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "marginal_daily_risk",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "component_daily_risk",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "risk_contribution_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "calibrated_expected_return_20d",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "expected_volatility_20d",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equal_weight",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "alpha_weight",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "minimum_variance_weight",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "optimal_weight",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "expected_return_contribution",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "is_active_position",
+          "dtype": "bool",
+          "nullable": true
+        },
+        {
+          "name": "weight_change_vs_equal",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "allocation_per_100m_krw",
+          "dtype": "double",
+          "nullable": true
+        }
+      ]
+    },
+    "results/oos_backtest/oos_daily_nav.parquet": {
+      "format": "parquet",
+      "rows": 465,
+      "columns": 21,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "nav",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "stock_value",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_weight",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "active_positions",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "stale_mark_count",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "gross_nav",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "gross_daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "gross_cumulative_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equal_weight_nav",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equal_weight_daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "equal_weight_cumulative_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "running_peak",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "transaction_cost",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_transaction_cost",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "dtype": "int32",
+          "nullable": true
+        },
+        {
+          "name": "month",
+          "dtype": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "results/final_performance/performance_full_oos.parquet": {
+      "format": "parquet",
+      "rows": 9,
+      "columns": 21,
+      "fields": [
+        {
+          "name": "start_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "end_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "valuation_days",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "return_observations",
+          "dtype": "int64",
+          "nullable": true
+        },
+        {
+          "name": "initial_nav",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "final_nav",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cagr",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "annualized_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "downside_volatility",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "sharpe_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "sortino_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "maximum_drawdown",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "calmar_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "positive_day_ratio",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "best_daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "worst_daily_return",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "mdd_peak_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "mdd_trough_date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "strategy",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "comparison_period",
+          "dtype": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "results/final_performance/streamlit_backtest_dashboard.parquet": {
+      "format": "parquet",
+      "rows": 465,
+      "columns": 43,
+      "fields": [
+        {
+          "name": "date",
+          "dtype": "timestamp[ns]",
+          "nullable": true
+        },
+        {
+          "name": "nav_AI_MVO_Net",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "return_AI_MVO_Net",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_AI_MVO_Net",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown_AI_MVO_Net",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "nav_AI_MVO_Gross",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "return_AI_MVO_Gross",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_AI_MVO_Gross",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown_AI_MVO_Gross",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "nav_AI_Equal_Weight_Net",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "return_AI_Equal_Weight_Net",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_AI_Equal_Weight_Net",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown_AI_Equal_Weight_Net",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "nav_KOSPI200",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "return_KOSPI200",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_KOSPI200",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown_KOSPI200",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "nav_KOSDAQ150",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "return_KOSDAQ150",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_KOSDAQ150",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown_KOSDAQ150",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "nav_KOSPI200_TR_Approx",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "return_KOSPI200_TR_Approx",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_KOSPI200_TR_Approx",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown_KOSPI200_TR_Approx",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "nav_KOSDAQ150_TR_Approx",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "return_KOSDAQ150_TR_Approx",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_KOSDAQ150_TR_Approx",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown_KOSDAQ150_TR_Approx",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "nav_Mixed_Price_50_50",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "return_Mixed_Price_50_50",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_Mixed_Price_50_50",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown_Mixed_Price_50_50",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "nav_Mixed_TR_50_50",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "return_Mixed_TR_50_50",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cumulative_Mixed_TR_50_50",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "drawdown_Mixed_TR_50_50",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "regime",
+          "dtype": "string",
+          "nullable": true
+        },
+        {
+          "name": "p_expansion",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_neutral",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "p_contraction",
+          "dtype": "float",
+          "nullable": true
+        },
+        {
+          "name": "transaction_cost",
+          "dtype": "double",
+          "nullable": true
+        },
+        {
+          "name": "cash_weight",
+          "dtype": "double",
+          "nullable": true
+        }
+      ]
+    },
+    "data/processed/sequences/transformer_features.npy": {
+      "format": "npy",
+      "shape": [
+        758032,
+        52
+      ],
+      "dtype": "float32",
+      "feature_order": [
+        "factor_ep",
+        "factor_bp",
+        "factor_cp",
+        "factor_ev_ebitda",
+        "factor_earnings_growth",
+        "factor_operating_income_growth",
+        "factor_margin_change",
+        "factor_sales_growth",
+        "factor_asset_growth",
+        "factor_ocf_growth",
+        "factor_roe",
+        "factor_roa",
+        "factor_operating_margin",
+        "factor_debt_ratio",
+        "factor_accrual",
+        "factor_foreign_flow",
+        "factor_institution_flow",
+        "factor_turnover",
+        "factor_mom20",
+        "factor_mom60",
+        "factor_mom12_1",
+        "factor_rev5",
+        "factor_volatility",
+        "factor_beta",
+        "factor_size",
+        "factor_dividend_yield",
+        "mask_factor_ep",
+        "mask_factor_bp",
+        "mask_factor_cp",
+        "mask_factor_ev_ebitda",
+        "mask_factor_earnings_growth",
+        "mask_factor_operating_income_growth",
+        "mask_factor_margin_change",
+        "mask_factor_sales_growth",
+        "mask_factor_asset_growth",
+        "mask_factor_ocf_growth",
+        "mask_factor_roe",
+        "mask_factor_roa",
+        "mask_factor_operating_margin",
+        "mask_factor_debt_ratio",
+        "mask_factor_accrual",
+        "mask_factor_foreign_flow",
+        "mask_factor_institution_flow",
+        "mask_factor_turnover",
+        "mask_factor_mom20",
+        "mask_factor_mom60",
+        "mask_factor_mom12_1",
+        "mask_factor_rev5",
+        "mask_factor_volatility",
+        "mask_factor_beta",
+        "mask_factor_size",
+        "mask_factor_dividend_yield"
+      ]
+    }
+  }
+}
